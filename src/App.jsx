@@ -14,7 +14,7 @@ const PHONE_DISPLAY = "+91 98765 43210"; // CHANGE THIS to the client's phone nu
 const LOCATION = "Pune, Maharashtra, India"; // CHANGE THIS to the client's location.
 
 const photos = [
-  { title: "Wedding Entrance", type: "Wedding", image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=85" },
+  { title: "Wedding Entrance", type: "Wedding", image: "https://www.magnific.com/photos/kolam-rangoli-design/5" },
   { title: "Portrait Rangoli", type: "Portrait", image: "https://images.unsplash.com/photo-1604072366595-e75dc92d6bdc?auto=format&fit=crop&w=1000&q=85" },
   { title: "Floral Mandala", type: "Traditional", image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=85" },
   { title: "Peacock Art", type: "Custom", image: "https://images.unsplash.com/photo-1604881988758-f76ad2f7adec?auto=format&fit=crop&w=1000&q=85" },
