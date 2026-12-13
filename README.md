@@ -128,9 +128,43 @@ The site URL will appear in **Settings → Pages** after the workflow succeeds.
 - A custom domain can be connected in GitHub Pages or Vercel. Domain registration and renewal are separate costs.
 
 
-## Animation upgrade (v1.1)
+## Animation upgrade (v2.0 — GSAP)
 
-This version adds scroll-triggered reveal animations, a staggered hero entrance, a continuously moving rangoli-services marquee, floating decorative motifs, image hover movement, and a pulsing WhatsApp button. The animations use the browser's IntersectionObserver and CSS, so no additional animation package is required. Reduced-motion accessibility preferences are respected.
+The CSS/IntersectionObserver animations from v1.1 were replaced by a GSAP engine (`gsap`, `ScrollTrigger`, `ScrollToPlugin`, `SplitText`, `Flip`, `@gsap/react` — all free in the `gsap` package).
+
+| Where | What it does |
+| --- | --- |
+| **Preloader** (`components/Preloader.jsx`) | Ring draws around the logo, name rises in letter by letter, two curtains part. Plays once per browser session. |
+| **Hero** | Image wipes in from the right, headline letters flip up, subtitle/CTA cascade. On scroll the photo, copy and ornaments move at different speeds (parallax). |
+| **Marquee** | Loops forever; scroll speed boosts it and scrolling up reverses it. |
+| **Services** | Cards rise in 3D row by row, photos parallax inside their frames, mouse-tilt on hover. |
+| **About** | Arch photo is unveiled bottom-to-top, "Made with love" stamp spins in and keeps turning with scroll. |
+| **3D section** | Opens like a portal as it enters; on desktop it **pins** while the mandala spins and zooms with your scroll (`sceneState` in `motion/gsap.js` bridges GSAP → Three.js). Rendering pauses when off-screen. |
+| **Quote** | Words light up as you scroll through. |
+| **Gallery** | Filter uses **Flip** (tiles glide to new positions). Tiles tilt toward the mouse, with a light spotlight and a trailing "View" cursor. Click opens the lightbox. |
+| **Lightbox** (`components/Lightbox.jsx`) | Photo flies out of its thumbnail and back on close. ← / → keys, buttons or swipe to navigate; Esc to close; focus is trapped. |
+| **Navigation** | Short hops glide; long jumps use a cinematic curtain wipe with the section name. Header hides on scroll-down, returns on scroll-up. Active link follows the section. Scroll-progress bar on top. |
+| **Buttons** | Magnetic pull toward the cursor (mouse devices only). |
+
+### Where things live
+
+```
+src/motion/gsap.js            plugin registration + shared sceneState
+src/motion/useSiteMotion.js   all ScrollTrigger / parallax / transitions (read this first)
+src/motion/interactions.js    tilt + magnetic helpers
+src/motion.css                styles that support the motion layer
+src/components/Preloader.jsx  intro
+src/components/Lightbox.jsx   gallery viewer
+```
+
+To animate something new, add a `data-` attribute in `App.jsx` instead of writing a new tween where possible:
+`data-fade` (fade up once), `data-split` / `data-split="chars"` (text reveal), `data-stagger` (children cascade), `data-parallax="8"` (layer moves ±8 % inside an `overflow:hidden` parent), `data-magnetic` (button follows cursor).
+
+### Accessibility and performance
+
+- `prefers-reduced-motion: reduce` disables the whole layer (no preloader, no pinning, no wipes); the page is fully readable and static.
+- Phones/tablets skip the pinned 3D scene and all hover effects (`gsap.matchMedia`).
+- Rule: GSAP owns `transform`/`opacity` on animated elements, so don't add CSS `transition: transform` to them.
 
 ### Updating the GitHub Pages project
 
