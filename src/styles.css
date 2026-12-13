@@ -3,3 +3,41 @@
 @media(max-width:1050px){.nav{gap:17px}.hero-copy{padding-left:7%}.hero h1{white-space:normal}.service-grid{grid-template-columns:repeat(3,1fr)}.gallery-grid{grid-template-columns:repeat(4,1fr)}.footer-main{grid-template-columns:repeat(2,1fr);gap:28px}}
 @media(max-width:700px){.topbar{padding:0 4%;font-size:9px}.social-top{gap:7px}.header{height:75px;padding:0 5%}.brand-mark{width:44px;height:44px}.brand-mark svg{width:34px}.brand strong{font-size:21px}.brand small{font-size:8px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:74px;left:0;right:0;background:#fff8e9;padding:15px 6% 22px;box-shadow:0 12px 20px #0001;flex-direction:column;align-items:flex-start;gap:0}.nav-open{display:flex}.nav a{width:100%;padding:12px 0;border-bottom:1px solid #eddfc9}.hero{grid-template-columns:1fr}.hero-copy{padding:43px 7% 38px}.script{font-size:31px}.hero h1{font-size:43px}.hero h2{font-size:18px}.hero-image{min-height:310px;grid-row:1}.hero-bottom-note{display:none}.hero-image-label{bottom:22px}.hero-image-label strong{font-size:20px}.section-wrap{padding:48px 5%}.section-heading{gap:12px;margin-bottom:25px}.section-heading h2{font-size:27px}.section-heading>span{font-size:13px}.service-grid{grid-template-columns:repeat(2,1fr);gap:11px}.service-image{height:125px}.service-card-copy{padding:12px 8px 15px}.service-card h3{font-size:14px}.service-card p{font-size:9px}.about{grid-template-columns:1fr;gap:30px}.about-photo{max-width:330px}.about-photo img{height:310px}.about-copy h2,.three-copy h2,.contact-intro h2{font-size:36px}.three-section{grid-template-columns:1fr;padding:42px 6% 20px}.three-canvas{height:330px}.gallery-grid{grid-template-columns:repeat(2,1fr);gap:8px}.gallery-item{aspect-ratio:1}.gallery-overlay{opacity:1;padding:25px 9px 9px}.gallery-overlay strong{font-size:13px}.filter-row{gap:7px}.filter{padding:7px 12px;font-size:10px}.quote-band p{font-size:20px}.contact{grid-template-columns:1fr;gap:30px}.enquiry-form{padding:23px}.footer{padding:35px 6% 0}.footer-main{grid-template-columns:1fr 1fr;gap:24px 18px}.brand-footer strong{font-size:18px}.brand-footer .brand-mark{width:40px;height:40px}.brand-footer .brand-mark svg{width:29px}.footer-main h4{font-size:16px}.footer-main>div>p,.footer-brand>p{font-size:10px}.copyright{flex-direction:column;text-align:center;align-items:center;line-height:1.7}.floating-whatsapp{width:48px;height:48px;right:14px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Motion upgrade: editorial reveals, floating ornaments and tactile interactions */
+[data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+.hero[data-reveal] { transform: none; }
+.hero[data-reveal] .hero-copy > * { animation: heroRise .85s both; }
+.hero[data-reveal] .hero-copy > *:nth-child(2) { animation-delay: .12s; }
+.hero[data-reveal] .hero-copy > *:nth-child(3) { animation-delay: .22s; }
+.hero[data-reveal] .hero-copy > *:nth-child(4) { animation-delay: .32s; }
+.hero[data-reveal] .hero-copy > *:nth-child(5) { animation-delay: .42s; }
+.hero[data-reveal] .hero-copy > *:nth-child(6) { animation-delay: .52s; }
+@keyframes heroRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.hero-image { animation: heroImageIn 1.3s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes heroImageIn { from { opacity: .45; transform: scale(1.07); } to { opacity: 1; transform: scale(1); } }
+.hero-orbit { position:absolute; z-index:3; color:#c18b43; pointer-events:none; text-shadow:0 2px 12px #fff4df; animation: orbitFloat 5s ease-in-out infinite; }
+.orbit-one { top:13%; right:6%; font-size:42px; }
+.orbit-two { bottom:20%; left:48%; font-size:28px; animation-delay:-2s; }
+@keyframes orbitFloat { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-16px) rotate(18deg); } }
+.craft-marquee { overflow:hidden; background:#4a0712; color:#f5dfb6; padding:14px 0; white-space:nowrap; border-top:1px solid #c18b43; border-bottom:1px solid #c18b43; }
+.craft-marquee-track { display:flex; width:max-content; animation: marqueeTravel 34s linear infinite; }
+.craft-marquee-track span { font-size:10px; font-weight:700; letter-spacing:.22em; padding-right:30px; }
+.craft-marquee-track b { color:#d9aa5e; padding:0 22px; }
+@keyframes marqueeTravel { to { transform:translateX(-50%); } }
+.service-card { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, border-color .3s; }
+.service-card:hover { border-color:#c18b43; }
+.service-image { overflow:hidden; }
+.service-image::after { content:""; position:absolute; inset:0; background:linear-gradient(135deg,transparent 35%,#fff6df55); opacity:0; transition:opacity .4s; }
+.service-card:hover .service-image::after { opacity:1; }
+.gallery-item { transform:translateZ(0); transition:transform .4s, box-shadow .4s; }
+.gallery-item:hover { transform:translateY(-6px); box-shadow:0 16px 32px #4a071233; }
+.gallery-item[data-reveal] { transition:opacity .8s, transform .8s; }
+.gallery-item[data-reveal].is-visible { transition-delay:var(--reveal-delay,0ms); }
+.btn-primary,.btn-light,.footer-cta,.whatsapp-link { transition:transform .3s, box-shadow .3s, background .3s; }
+.btn-primary:hover,.btn-light:hover,.footer-cta:hover { transform:translateY(-3px); box-shadow:0 10px 24px #4a071233; }
+.floating-whatsapp { animation: whatsappPulse 2.6s infinite; }
+@keyframes whatsappPulse { 0%,100% { box-shadow:0 5px 18px #0003,0 0 0 0 #20bd5a55; } 50% { box-shadow:0 5px 18px #0003,0 0 0 12px #20bd5a00; } }
+@media (prefers-reduced-motion:reduce) { [data-reveal],.hero-image,.hero-copy > *, .craft-marquee-track,.hero-orbit,.floating-whatsapp { animation:none!important; transition:none!important; opacity:1!important; transform:none!important; } }
+@media(max-width:700px) { .orbit-one { top:4%; right:5%; font-size:30px; } .orbit-two { display:none; } .craft-marquee { padding:11px 0; } }

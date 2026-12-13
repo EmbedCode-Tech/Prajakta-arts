@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Float, OrbitControls, Sparkles } from "@react-three/drei";
 import { Flower2, Menu, X, Instagram, Facebook, Phone, Mail, MapPin, ArrowUpRight, Play, Heart, Send, ChevronDown } from "lucide-react";
@@ -98,6 +98,23 @@ function App() {
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
   const filters = ["All", "Wedding", "Portrait", "Traditional", "Festival", "Function", "Custom"];
   const visiblePhotos = activeFilter === "All" ? photos : photos.filter(p => p.type === activeFilter);
+  useEffect(() => {
+    const items = document.querySelectorAll("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
   const whatsapp = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   function submitEnquiry(e) {
@@ -118,7 +135,7 @@ function App() {
       </header>
 
       <main>
-        <section className="hero" id="home">
+        <section className="hero" id="home" data-reveal="hero">
           <div className="hero-copy">
             <p className="script">Welcome to</p>
             <h1>Shubh Rangoli Art</h1>
@@ -132,40 +149,43 @@ function App() {
             <div className="hero-image-label"><span>ART MADE WITH LOVE</span><strong>Tradition in every colour.</strong></div>
           </div>
           <div className="hero-bottom-note">HANDCRAFTED • PERSONALIZED • MEMORABLE</div>
+          <div className="hero-orbit orbit-one" aria-hidden="true">✺</div><div className="hero-orbit orbit-two" aria-hidden="true">✧</div>
         </section>
 
-        <section className="services section-wrap" id="services">
+        <div className="craft-marquee" aria-label="Rangoli art for every celebration"><div className="craft-marquee-track">{Array.from({ length: 2 }, (_, i) => <span key={i}>WEDDINGS <b>✦</b> PORTRAIT ART <b>✦</b> FESTIVALS <b>✦</b> TRADITIONAL RANGOLI <b>✦</b> SPECIAL CELEBRATIONS <b>✦</b></span>)}</div></div>
+
+        <section className="services section-wrap" id="services" data-reveal>
           <div className="section-heading"><span>✧ ──</span><div><small>WHAT WE CREATE</small><h2>Our Services</h2></div><span>── ✧</span></div>
           <div className="service-grid">
-            {services.map((service, i) => <article className="service-card" key={service.title}>
+            {services.map((service, i) => <article className="service-card reveal-card" key={service.title} data-reveal style={{ "--reveal-delay": `${i * 75}ms` }}>
               <div className="service-image" style={{ backgroundImage: `url("${service.image}")` }}><span className="service-number">0{i + 1}</span></div>
               <div className="service-card-copy"><span className="service-icon">{service.icon}</span><h3>{service.title}</h3><p>{service.text}</p></div>
             </article>)}
           </div>
         </section>
 
-        <section className="about section-wrap" id="about">
+        <section className="about section-wrap" id="about" data-reveal>
           <div className="about-photo"><img src="https://images.unsplash.com/photo-1594736797933-d0b22f8f2f47?auto=format&fit=crop&w=900&q=85" alt="Artist at work" loading="lazy"/><div className="photo-stamp">MADE WITH<br/>LOVE</div></div>
           <div className="about-copy"><small className="eyebrow">THE ARTIST BEHIND THE COLOURS</small><h2>Art that makes<br/><em>every moment special.</em></h2><p>At Shubh Rangoli Art, we believe every celebration deserves something beautiful. Each design is thoughtfully created with colour, patience and creativity to make your special moments memorable.</p><p>From wedding entrances and portraits to festive and traditional rangoli, we bring your ideas to life with care.</p><a className="text-link" href="#contact">Let's create something beautiful <ArrowUpRight size={16}/></a></div>
         </section>
 
-        <section className="three-section" id="3d-art">
+        <section className="three-section" id="3d-art" data-reveal>
           <div className="three-copy"><small className="eyebrow">A LITTLE MAGIC IN EVERY DETAIL</small><h2>Explore our art<br/><em>from every angle.</em></h2><p>Move the rangoli with your mouse or finger and discover a decorative 3D mandala inspired by traditional Indian patterns.</p><a className="btn-light" href="#gallery">Explore the gallery <ArrowUpRight size={16}/></a></div>
           <ThreeShowcase/>
         </section>
 
-        <section className="gallery section-wrap" id="gallery">
+        <section className="gallery section-wrap" id="gallery" data-reveal>
           <div className="section-heading"><span>✧ ──</span><div><small>A COLLECTION OF MOMENTS</small><h2>Our Gallery</h2></div><span>── ✧</span></div>
           <div className="filter-row">{filters.map(filter => <button key={filter} className={activeFilter === filter ? "filter active" : "filter"} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div>
           <div className="gallery-grid">
-            {visiblePhotos.map((photo, i) => <button className="gallery-item" key={photo.title} onClick={() => setSelectedPhoto(photo)}><img src={photo.image} alt={photo.title} loading="lazy"/><span className="gallery-overlay"><strong>{photo.title}</strong><small>{photo.type} Rangoli</small></span></button>)}
+            {visiblePhotos.map((photo, i) => <button className="gallery-item" data-reveal key={photo.title} onClick={() => setSelectedPhoto(photo)}><img src={photo.image} alt={photo.title} loading="lazy"/><span className="gallery-overlay"><strong>{photo.title}</strong><small>{photo.type} Rangoli</small></span></button>)}
           </div>
           <p className="gallery-note">Replace these sample photographs with the artist's original rangoli work before publishing.</p>
         </section>
 
         <section className="quote-band"><span>“</span><p>Every colour has a story. Every pattern holds a memory.</p><small>SHUBH RANGOLI ART</small></section>
 
-        <section className="contact section-wrap" id="contact">
+        <section className="contact section-wrap" id="contact" data-reveal>
           <div className="contact-intro"><small className="eyebrow">LET'S PLAN YOUR CELEBRATION</small><h2>Have an occasion<br/><em>coming up?</em></h2><p>Tell us about your event and the rangoli you have in mind. We'll get back to you to discuss your design.</p><div className="contact-detail"><Phone size={18}/><span>{PHONE_DISPLAY}</span></div><div className="contact-detail"><Mail size={18}/><span>{BUSINESS_EMAIL}</span></div><div className="contact-detail"><MapPin size={18}/><span>{LOCATION}</span></div><a className="whatsapp-link" href={whatsapp("Hello! I would like to enquire about a rangoli design.")} target="_blank" rel="noreferrer">Chat on WhatsApp <ArrowUpRight size={16}/></a></div>
           <form className="enquiry-form" onSubmit={submitEnquiry}><h3>Send an Enquiry</h3><p>Share a few details and let's get started.</p><label>Your Name<input required value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Enter your name"/></label><label>Your Phone<input required type="tel" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} placeholder="Enter your phone number"/></label><label>Tell us about your event<textarea required rows="4" value={form.message} onChange={e => setForm({...form, message: e.target.value})} placeholder="Event date, venue, design idea..."/></label><button className="btn-primary submit-btn" type="submit">Send Enquiry <Send size={16}/></button><small className="form-note">Your enquiry opens in WhatsApp so you can send it directly.</small></form>
         </section>
