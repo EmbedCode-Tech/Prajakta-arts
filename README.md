@@ -126,3 +126,14 @@ The site URL will appear in **Settings → Pages** after the workflow succeeds.
 - The 3D mandala is generated in Three.js at runtime. It is a decorative procedural model, not a scan of the client's actual rangoli.
 - External sample photos and Google Fonts need an internet connection. Replace sample photos with client-owned assets before launch.
 - A custom domain can be connected in GitHub Pages or Vercel. Domain registration and renewal are separate costs.
+
+
+## Animation upgrade (v1.1)
+
+This version adds scroll-triggered reveal animations, a staggered hero entrance, a continuously moving rangoli-services marquee, floating decorative motifs, image hover movement, and a pulsing WhatsApp button. The animations use the browser's IntersectionObserver and CSS, so no additional animation package is required. Reduced-motion accessibility preferences are respected.
+
+### Updating the GitHub Pages project
+
+For the GitHub repository named `Prajakta-arts`, Vite is configured with `base: "/Prajakta-arts/"`. The GitHub Actions workflow deliberately does not enable npm caching, so it can build even when no `package-lock.json` is committed.
+
+To update the live project, extract this ZIP and upload/replace the project files in the root of the existing `Prajakta-arts` repository. Keep the `.github/workflows/deploy.yml` file and its folder structure. Commit the changes to the `main` branch, then check the Actions tab for a successful Pages deployment.
